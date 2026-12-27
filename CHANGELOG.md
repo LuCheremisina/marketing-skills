@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.2-rc.1 — unreleased candidate
+
+- Require valid publication timestamps for AI digest RSS entries, excluding undated, future and stale items while retaining later valid entries after a malformed date.
+- Record the actual RSS collection count before an early exit.
+- Serialize prepared digest entries with their publication timestamp string, excluding the internal datetime used for scoring. Other skill payloads are unchanged.
+
 ## 3.0.0 — 2026-11-16
 
 - Strengthen email URL personal-data checks, draft-state handling, Direct analytics and research evidence validation.

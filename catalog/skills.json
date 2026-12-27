@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_candidate": "3.0.0",
+  "release_candidate": "3.0.2-rc.1",
   "checked_at": "2026-10-07",
   "repository": "https://github.com/LuCheremisina/marketing-skills",
   "status_vocabulary": [
@@ -288,7 +288,7 @@
       "id": "che-daily-ai-news-digest",
       "path": "skills/che-daily-ai-news-digest",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -316,7 +316,7 @@
       "checked_at": "2026-10-12",
       "redistribution_allowed": true,
       "display_name": "CHE_daily-ai-news-digest",
-      "content_sha256": "3c5aed89eca08bc974eb8751288c3ec7be817a90dc3651d98a1552d4027a9a10"
+      "content_sha256": "fcaebc4fb881ac3e7cfb1d1e50ec95ad61b259757597eb1751d4265def48aee1"
     },
     {
       "id": "che-deep-research",

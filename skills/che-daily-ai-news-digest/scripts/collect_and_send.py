@@ -281,8 +281,9 @@ def save_history(history: dict):
 
 def fetch_rss_entries() -> list:
     """Собрать записи из всех RSS-лент за последние 24 часа (fallback 36ч)."""
-    cutoff_24h = datetime.now(timezone.utc) - timedelta(hours=24)
-    cutoff_36h = datetime.now(timezone.utc) - timedelta(hours=36)
+    now = datetime.now(timezone.utc)
+    cutoff_24h = now - timedelta(hours=24)
+    cutoff_36h = now - timedelta(hours=36)
     entries_24h = []
     entries_36h = []
 
@@ -290,12 +291,16 @@ def fetch_rss_entries() -> list:
         try:
             feed = feedparser.parse(feed_info["url"])
             for entry in feed.entries[:15]:
-                pub_date = None
-                for date_field in ("published_parsed", "updated_parsed"):
-                    parsed = getattr(entry, date_field, None)
-                    if parsed:
-                        pub_date = datetime(*parsed[:6], tzinfo=timezone.utc)
-                        break
+                # An update timestamp does not establish when an article was published.
+                parsed = getattr(entry, "published_parsed", None)
+                if not parsed:
+                    continue
+                try:
+                    pub_date = datetime(*parsed[:6], tzinfo=timezone.utc)
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                if not cutoff_36h <= pub_date <= now:
+                    continue
 
                 title = getattr(entry, "title", "").strip()
                 link = getattr(entry, "link", "").strip()
@@ -326,15 +331,9 @@ def fetch_rss_entries() -> list:
                     "trend_signal": False,
                 }
 
-                if pub_date:
-                    if pub_date >= cutoff_24h:
-                        entries_24h.append(entry_data)
-                        entries_36h.append(entry_data)
-                    elif pub_date >= cutoff_36h:
-                        entries_36h.append(entry_data)
-                else:
+                if pub_date >= cutoff_24h:
                     entries_24h.append(entry_data)
-                    entries_36h.append(entry_data)
+                entries_36h.append(entry_data)
 
         except Exception as e:
             print(f"[WARN] Ошибка при парсинге {feed_info['name']}: {e}")
@@ -1653,6 +1652,7 @@ def main():
     # 2. Сбор RSS
     print("[INFO] Сбор новостей из RSS-лент...")
     all_entries = fetch_rss_entries()
+    run_record["rss_collected"] = len(all_entries)
     print(f"[INFO] Собрано {len(all_entries)} записей из RSS")
 
     # 3. Многоуровневая дедупликация
@@ -1725,7 +1725,9 @@ def main():
     # Сохранить подготовленный выпуск; история доставки не меняется.
     output = Path(os.environ.get("DIGEST_DATA_DIR", str(RUN_HISTORY_FILE.parent)))
     output.mkdir(parents=True, exist_ok=True)
-    bundle = {"digest": digest, "html": html_content, "entries": extract_used_entries(digest, top_entries),
+    used_entries = [{key: value for key, value in entry.items() if key != "pub_date_dt"}
+                    for entry in extract_used_entries(digest, top_entries)]
+    bundle = {"digest": digest, "html": html_content, "entries": used_entries,
               "titles": digest_titles, "prepared_at": run_ts, "render_context": render_context}
     (output / "prepared-digest.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
     (output / "prepared-digest.html").write_text(html_content, encoding="utf-8")
