@@ -3,7 +3,7 @@ name: che-industry-news-digest
 license: MIT
 description: "Готовит отраслевой дайджест по заданному профилю бизнеса: RSS, кластеризация, ранжирование, проверка и перевод. Применяется для новостей ниши/брендов за период; профиль хранится в проектном digest-config.json."
 metadata:
-  version: 3.0.1
+  version: "3.1.0"
   methodologist: Любовь Черемисина
   website_primary: https://cheremisina.ru
   website_secondary: https://cheremisina.online
@@ -81,7 +81,7 @@ python3 scripts/collect_digest.py --config "$DIGEST_CONFIG" --filter "Samsung" -
 
 | Проблема | Решение |
 |---|---|
-| Нет новостей | RSS временно недоступны — повторить позже |
+| Нет новостей | Различать пустые ленты, недоступные источники, отсев по фильтру и исключение записей вне периода или без заголовка/ссылки. Повторять только при временном сбое |
 | Все темы сливаются в одну | в `digest-config.json` снизить `cluster_threshold` до 0.25 |
 | Плохая кластеризация (слишком много тем) | поднять `cluster_threshold` до 0.45 |
 | Ошибка LLM | проверить `OPENAI_API_KEY`; fallback сработает автоматически |

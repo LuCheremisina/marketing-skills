@@ -72,13 +72,20 @@ def matches_filter(text: str, filter_str: str) -> bool:
 # ─── Сбор новостей ──────────────────────────────────────────────────────────
 
 def fetch_rss_entries(sources: list[dict], days_back: int, filter_str: str,
-                       priority_keywords: list[str], priority_brands: list[str]) -> list[dict]:
+                       priority_keywords: list[str], priority_brands: list[str], *, diagnostics=None) -> list[dict]:
     cutoff = datetime.now(timezone.utc) - timedelta(days=days_back)
     entries, ok_sources, fail_sources = [], [], []
+    counts = dict(empty=0, filtered=0, excluded=0, failed=0)
 
     for feed_info in sources:
         try:
             feed = feedparser.parse(feed_info["url"])
+            if (getattr(feed, "status", 200) >= 400
+                    or (not feed.entries and getattr(feed, "bozo", False))):
+                fail_sources.append(feed_info["name"])
+                continue
+            if not feed.entries:
+                counts["empty"] += 1
             count = 0
             for entry in feed.entries[:30]:
                 pub_date = None
@@ -91,14 +98,17 @@ def fetch_rss_entries(sources: list[dict], days_back: int, filter_str: str,
                             pass
                         break
                 if pub_date and pub_date < cutoff:
+                    counts["excluded"] += 1
                     continue
 
                 title = getattr(entry, "title", "").strip()
                 link = getattr(entry, "link", "").strip()
                 summary = re.sub(r"<[^>]+>", "", getattr(entry, "summary", "").strip())[:600]
                 if not title or not link:
+                    counts["excluded"] += 1
                     continue
                 if not matches_filter(title + " " + summary, filter_str):
+                    counts["filtered"] += 1
                     continue
 
                 entries.append({
@@ -110,8 +120,7 @@ def fetch_rss_entries(sources: list[dict], days_back: int, filter_str: str,
                     "boost": catalog_boost(title + " " + summary, priority_keywords, priority_brands),
                 })
                 count += 1
-            if count > 0:
-                ok_sources.append(f"{feed_info['name']} ({count})")
+            ok_sources.append(f"{feed_info['name']} ({count})")
         except Exception:
             fail_sources.append(feed_info["name"])
 
@@ -119,6 +128,9 @@ def fetch_rss_entries(sources: list[dict], days_back: int, filter_str: str,
     if fail_sources:
         print(f"[WARN] Недоступны: {', '.join(fail_sources)}", file=sys.stderr)
     print(f"[INFO] Всего собрано: {len(entries)} новостей за {days_back} дней", file=sys.stderr)
+    counts["failed"] = len(fail_sources)
+    if diagnostics is not None:
+        diagnostics.update(counts)
     return entries
 
 # ─── Кластеризация ──────────────────────────────────────────────────────────
@@ -280,9 +292,14 @@ def main():
     if args.filter:
         print(f"[INFO] Фильтр: «{args.filter}»", file=sys.stderr)
 
-    all_entries = fetch_rss_entries(sources, days_back, args.filter, priority_keywords, priority_brands)
+    counts = {}
+    all_entries = fetch_rss_entries(sources, days_back, args.filter, priority_keywords, priority_brands,
+                                    diagnostics=counts)
     if not all_entries:
-        print("⚠️ Новостей не найдено. Проверьте доступность RSS-источников.")
+        labels = {"empty": "пустых лент", "failed": "недоступных или нечитаемых лент",
+                  "filtered": "отсеяно фильтром", "excluded": "вне периода или без заголовка/ссылки"}
+        print("Нет подходящих новостей. " + ", ".join(
+            f"{label}: {counts[key]}" for key, label in labels.items() if counts[key]))
         return
 
     clusters = cluster_entries(all_entries, threshold)
