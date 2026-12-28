@@ -3,7 +3,7 @@ name: che-direct-analyst
 license: MIT
 description: "Готовит управленческий отчёт по Директу и Метрике поверх che-direct-analytics-skill: scorecard, сравнение периодов, аномалии и действия. Применяется для интерпретации эффективности рекламы; не заменяет сбор и расчёт исходных KPI."
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
   methodologist: Любовь Черемисина
   website_primary: https://cheremisina.ru
   website_secondary: https://cheremisina.online

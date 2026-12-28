@@ -356,7 +356,7 @@
       "id": "che-direct-analyst",
       "path": "skills/che-direct-analyst",
       "origin": "authored",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -384,13 +384,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_direct-analyst",
-      "content_sha256": "34272a4472d69f736802dfe9b04d341d810cdbe77aaa2ba340b9f12814f70e49"
+      "content_sha256": "8d9fa47f6027d5dfff9b2421edebe65b2b1f3246bce1ad2d61c8668068cf81e0"
     },
     {
       "id": "che-direct-analytics-skill",
       "path": "skills/che-direct-analytics-skill",
       "origin": "authored",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -418,7 +418,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_direct-analytics-skill",
-      "content_sha256": "f3daaab2234ac3627d01ec59689bee339699bc9cfaf18edea357ba6b7492b4f5"
+      "content_sha256": "3b4adf0b465ed7d98c5388e034b000ffe100c1c810286533fb9d70fa12231760"
     },
     {
       "id": "che-editorial-cover-prompts",
@@ -562,7 +562,7 @@
       "id": "che-industry-news-digest",
       "path": "skills/che-industry-news-digest",
       "origin": "authored",
-      "version": "3.1.0",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -590,7 +590,7 @@
       "checked_at": "2026-10-12",
       "redistribution_allowed": true,
       "display_name": "CHE_industry-news-digest",
-      "content_sha256": "6e70f84938ddfed50cfa974a876845949007d39ef8fa1b1dec6f4c05b2ca5fb8"
+      "content_sha256": "75b8428b8245b6b704c976b24e6d21484f6d7cdab74238ca221df1b85200c17c"
     },
     {
       "id": "che-internet-skill-finder",

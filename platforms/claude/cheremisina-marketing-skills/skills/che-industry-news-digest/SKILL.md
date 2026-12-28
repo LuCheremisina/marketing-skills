@@ -3,7 +3,7 @@ name: che-industry-news-digest
 license: MIT
 description: "Готовит отраслевой дайджест по заданному профилю бизнеса: RSS, кластеризация, ранжирование, проверка и перевод. Применяется для новостей ниши/брендов за период; профиль хранится в проектном digest-config.json."
 metadata:
-  version: "3.1.0"
+  version: "3.1.1"
   methodologist: Любовь Черемисина
   website_primary: https://cheremisina.ru
   website_secondary: https://cheremisina.online

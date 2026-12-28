@@ -63,7 +63,12 @@ def pct_delta(current: float | None, previous: float | None) -> float | None:
 
 def business_comparable(current, previous):
     basis = current.get("comparison_basis", [])
-    return len(basis) == 1 and basis == previous.get("comparison_basis") and all(basis[0])
+    unknown = {"", "unknown", "none", "null", "n/a", "н/д", "неизвестно", "—", "-"}
+    return (
+        len(basis) == 1 and basis == previous.get("comparison_basis")
+        and all(isinstance(value, str) and value.strip().casefold() not in unknown
+                for value in basis[0])
+    )
 
 
 def compare_totals(current: dict[str, Any], previous: dict[str, Any]) -> dict[str, float | None]:

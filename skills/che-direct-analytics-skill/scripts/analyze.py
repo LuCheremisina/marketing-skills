@@ -127,8 +127,11 @@ def add_period_delta(current: list[dict[str, Any]], previous: list[dict[str, Any
     for item in current:
         prior = previous_index.get(str(item[dimension]), {})
         basis = item.get("comparison_basis", [])
-        item["business_comparable"] = (len(basis) == 1 and basis == prior.get("comparison_basis")
-                                       and all(basis[0]))
+        unknown = {"", "unknown", "none", "null", "n/a", "н/д", "неизвестно", "—", "-"}
+        item["business_comparable"] = (
+            len(basis) == 1 and basis == prior.get("comparison_basis")
+            and all(value.casefold() not in unknown for value in basis[0])
+        )
         for metric in (*DIRECT_METRICS, *BUSINESS_METRICS):
             value, prior_value = item.get(metric), prior.get(metric)
             if metric in BUSINESS_METRICS and not item["business_comparable"]:

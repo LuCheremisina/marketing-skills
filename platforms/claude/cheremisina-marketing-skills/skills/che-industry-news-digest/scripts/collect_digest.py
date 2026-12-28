@@ -251,7 +251,7 @@ def format_digest_raw(clusters: list[dict], config: dict, max_news: int, days_ba
 
     lines = [
         f"{icon} ДАЙДЖЕСТ — {niche.upper()} | {today}",
-        f"Период: последние {days_back} дней | Источников: {total_sources} | ⚠️ Без LLM-обработки\n",
+        f"Период: последние {days_back} дней | Источников: {total_sources} | ⚠️ Непроверенный черновик\n",
     ]
     for i, cluster in enumerate(clusters[:max_news], 1):
         rep = cluster["representative"]
@@ -261,7 +261,7 @@ def format_digest_raw(clusters: list[dict], config: dict, max_news: int, days_ba
         lines.append(f"🔥 {cluster['mentions']} источников: {', '.join(cluster['sources'][:5])}")
         lines.append(f"🔗 {rep['link']}\n")
     lines.append("━━━━━━━━━━━━━━━━━━━━━━")
-    lines.append(f"Только проверенные факты | Приоритет: каталог {business}")
+    lines.append(f"Фактчек не выполнен | Приоритет: каталог {business}")
     return "\n".join(lines)
 
 # ─── Основной процесс ──────────────────────────────────────────────────────
