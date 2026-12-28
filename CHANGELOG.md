@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.1.0 — unreleased candidate
+
+- Show the actual 24/36-hour RSS collection window and label older AI stories by URL. Distinguish empty industry feeds, failed feeds and filtered items.
+- Compare business metrics only when recorded goal and attribution definitions agree. Historical records without definitions retain totals and Direct metrics but omit business percentage changes. Supply confirmed ATTRIBUTION_MODEL and ATTRIBUTION_WINDOW in the project configuration for new source days.
+- Treat explicit unknown attribution definitions as missing in both the Direct engine and the management report.
+- Label raw industry RSS output as an unverified draft, including fallback after failed model processing.
+- Report absolute monthly changes alongside relative Wordstat trends.
+- Refine email privacy, contact restrictions, content, SEO and analysis instructions. Keep vendor payloads pinned.
+
+### Included fixes from the 3.0.2 release candidate
+
+- Require valid publication timestamps for AI digest RSS entries, excluding undated, future and stale items while retaining later valid entries after a malformed date.
+- Record the actual RSS collection count before an early exit.
+- Serialize prepared digest entries with their publication timestamp string, excluding the internal datetime used for scoring.
+
 ## 3.0.0 — 2026-11-16
 
 - Strengthen email URL personal-data checks, draft-state handling, Direct analytics and research evidence validation.

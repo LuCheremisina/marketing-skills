@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_candidate": "3.0.0",
+  "release_candidate": "3.1.0",
   "checked_at": "2026-10-07",
   "repository": "https://github.com/LuCheremisina/marketing-skills",
   "status_vocabulary": [
@@ -67,9 +67,9 @@
         "grok-bot": "not_verified"
       },
       "display_name": "CHE_brand-presence",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Измеряет спрос, поисковую и AI-видимость, упоминания, долю голоса и BPI бренда. Применяется для первого замера или сопоставимого повторного измерения; не заменяет технический SEO-аудит.",
-      "content_sha256": "935c795d13cbcc572f4ae9ebb0a9a2d181a00eaafa466caaee61c3f8d0d4da22",
+      "content_sha256": "6dc555a0eed303c4e90328d4c75ba83200f10f59ad4619f2d275bf986fc019f4",
       "source_url": "https://github.com/LuCheremisina/marketing-skills/tree/main/skills/che-brand-presence",
       "checked_at": "2026-10-07",
       "source_status": "published-2.0.5",
@@ -204,9 +204,9 @@
         "grok-bot": "not_verified"
       },
       "display_name": "CHE_competitive-monitor",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Ведёт повторяемый конкурентный мониторинг по сигналам и порогам, выпускает дайджест с владельцами решений и сроками. Применяется для недельного diff, первой базы или нового сигнала; не для квартального позиционирования.",
-      "content_sha256": "d1317bace8c14384e2097c801b39b73e2de09c43dc03e3019eedc9260cef04d3",
+      "content_sha256": "d2d49f0d3f2be6500f2d8e7ce36f70a28241efb517ab706dc1a179662fad6cd9",
       "source_url": "https://github.com/LuCheremisina/marketing-skills/tree/main/skills/che-competitive-monitor",
       "checked_at": "2026-10-07",
       "source_status": "published-2.0.5",
@@ -220,7 +220,7 @@
       "id": "che-content-carousel",
       "path": "skills/che-content-carousel",
       "origin": "authored",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -248,7 +248,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_content-carousel",
-      "content_sha256": "b63fc59c4478c3d931ed34093ae416d5b9b0fec919a3c4bf5e98271c738eeb2a"
+      "content_sha256": "2e67e98b659850bca9670bf8b698ea59d9b8472ae588db9d20634dc4ee63d143"
     },
     {
       "id": "che-cover-production",
@@ -288,7 +288,7 @@
       "id": "che-daily-ai-news-digest",
       "path": "skills/che-daily-ai-news-digest",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.1.0",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -316,7 +316,7 @@
       "checked_at": "2026-10-12",
       "redistribution_allowed": true,
       "display_name": "CHE_daily-ai-news-digest",
-      "content_sha256": "3c5aed89eca08bc974eb8751288c3ec7be817a90dc3651d98a1552d4027a9a10"
+      "content_sha256": "61dcb18de7c8a793715288588b64c57e59b0ed1aa649c2cccd848cb485d64932"
     },
     {
       "id": "che-deep-research",
@@ -356,7 +356,7 @@
       "id": "che-direct-analyst",
       "path": "skills/che-direct-analyst",
       "origin": "authored",
-      "version": "3.0.0",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -384,13 +384,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_direct-analyst",
-      "content_sha256": "ea8dae6a3cd0f12e72b2bdb68a10dd4a59b03bb203a9b14afb2024c75d08d8ff"
+      "content_sha256": "8d9fa47f6027d5dfff9b2421edebe65b2b1f3246bce1ad2d61c8668068cf81e0"
     },
     {
       "id": "che-direct-analytics-skill",
       "path": "skills/che-direct-analytics-skill",
       "origin": "authored",
-      "version": "3.0.1",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -418,7 +418,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_direct-analytics-skill",
-      "content_sha256": "1958ddeb8fc18b87235acd445a8a4cd8824476fd5f8cae21da156358c67271b6"
+      "content_sha256": "3b4adf0b465ed7d98c5388e034b000ffe100c1c810286533fb9d70fa12231760"
     },
     {
       "id": "che-editorial-cover-prompts",
@@ -477,9 +477,9 @@
         "grok-bot": "not_verified"
       },
       "display_name": "CHE_email-digest-topic-planner",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Самостоятельно выбирает свежие материалы из заданных источников и готовит недельный email-дайджест с одной редакционной осью. Применяется для поиска тем выпуска; не для готового набора ссылок, аудита или записи в UniSender.",
-      "content_sha256": "e775a7847cc73d8e14d5a3d5b4508a3c464c3ddd1f34f69404c428bd0a06a0c9",
+      "content_sha256": "113a435e7d10d16b8883bfba9ac289a998c6b1aa6a93d3d4ace1785156da9943",
       "source_url": "https://github.com/LuCheremisina/marketing-skills/tree/main/skills/che-email-digest-topic-planner",
       "checked_at": "2026-10-07",
       "source_status": "published-2.0.5",
@@ -512,9 +512,9 @@
         "grok-bot": "not_verified"
       },
       "display_name": "CHE_email-marketing",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "Создаёт доказательное email-письмо и полный HTML по уже предоставленным темам и ссылкам с профилем бренда пользователя. Применяется для письма по готовым материалам; не ищет недельные темы и не создаёт внешний черновик.",
-      "content_sha256": "42c84014e487972817be204e5f0879762088c211ad72e523e4d75b25993a0304",
+      "content_sha256": "ecd754c87087dfcadd8c4074ae27aa501ebbfd571afc1358149a8f0f05b20b81",
       "source_url": "https://github.com/LuCheremisina/marketing-skills/tree/main/skills/che-email-marketing",
       "checked_at": "2026-10-07",
       "source_status": "published-2.0.5",
@@ -528,7 +528,7 @@
       "id": "che-expert-article-workflow",
       "path": "skills/che-expert-article-workflow",
       "origin": "authored",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -556,13 +556,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_expert-article-workflow",
-      "content_sha256": "438fa9ccc5704ea18eaf96eb384e48cb4785ed2d3b6fecfb7d6eed3c461b0b21"
+      "content_sha256": "97c11f9647aa8f908935eae0bb275d6210eb90418c3cf4d3b10f0c6a003737a6"
     },
     {
       "id": "che-industry-news-digest",
       "path": "skills/che-industry-news-digest",
       "origin": "authored",
-      "version": "3.0.1",
+      "version": "3.1.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -590,7 +590,7 @@
       "checked_at": "2026-10-12",
       "redistribution_allowed": true,
       "display_name": "CHE_industry-news-digest",
-      "content_sha256": "03a440d9f3ae756ceb2b435ac254eb3d65032aa10bf2da6e0151aff5197fee61"
+      "content_sha256": "75b8428b8245b6b704c976b24e6d21484f6d7cdab74238ca221df1b85200c17c"
     },
     {
       "id": "che-internet-skill-finder",
@@ -631,7 +631,7 @@
       "id": "che-news-editorial-workflow",
       "path": "skills/che-news-editorial-workflow",
       "origin": "authored",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -659,7 +659,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_news-editorial-workflow",
-      "content_sha256": "4aaa470440fafc170e76a63d81dd07610aa8f366227dcf06f436a7d1579b3104"
+      "content_sha256": "f2de33ddea8b4253e787098c4a9bc5526487f0e3059b244b0fcc0e98c654de5c"
     },
     {
       "id": "che-news-voiceover-script",
@@ -699,7 +699,7 @@
       "id": "che-product-market-intake",
       "path": "skills/che-product-market-intake",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -727,13 +727,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_product-market-intake",
-      "content_sha256": "5b1cd01ab94cc8df00cd2c31047f628eda334ef6163670f3baa0e0d1eb9564af"
+      "content_sha256": "d7dd5675656e070b8b19866f8238f57c80363be785f87d140c83ff54c86d13ca"
     },
     {
       "id": "che-research-loop",
       "path": "skills/che-research-loop",
       "origin": "authored",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -761,13 +761,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_research-loop",
-      "content_sha256": "3fb120184889f89b8e39c740a2fa94f2db902cd169ced9ac91d454b6fb1be95a"
+      "content_sha256": "7740af95923a4c52eacee5a4bafb73bd4847e3800c5f5a4cc826d0223a98dc46"
     },
     {
       "id": "che-seo-article-generator",
       "path": "skills/che-seo-article-generator",
       "origin": "authored",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -795,13 +795,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_seo-article-generator",
-      "content_sha256": "bba5c070738b499fa5d1cc5b8d5b2003da1e01833b8075f0a52afd05915b906d"
+      "content_sha256": "a725de5f1079282d48266fd5fb399e37f5e529db75bdcaeff287790a181623a0"
     },
     {
       "id": "che-seo-demand-analytics",
       "path": "skills/che-seo-demand-analytics",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -829,13 +829,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_seo-demand-analytics",
-      "content_sha256": "b99f6091b783cf1735e638848788b92df65ba5811a4a0cc012bee415ff6459c2"
+      "content_sha256": "f3229bfac8a1a6880c6d4406cf2263aad6c7638a40f5634a6ccf189f1e2ac162"
     },
     {
       "id": "che-seo-geo-auditor",
       "path": "skills/che-seo-geo-auditor",
       "origin": "authored",
-      "version": "4.0.1",
+      "version": "4.0.2",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -863,13 +863,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_seo-geo-auditor",
-      "content_sha256": "a0391f1d159e7e0042d2991e3c89812a117f9480bff9eedfad2d9bff3297e8ee"
+      "content_sha256": "f44779161399df51362be9a857ec85558e9cac84d96d2e81dcb400bf9e8f1eaa"
     },
     {
       "id": "che-seo-geo-auditor-pro",
       "path": "skills/che-seo-geo-auditor-pro",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -897,7 +897,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_seo-geo-auditor-pro",
-      "content_sha256": "c43e51b777767409ab6aed2669fb7927b9c605911dc47f1f336363e5c54208cc"
+      "content_sha256": "ddca57290f5c216db9f37224ddefc7c73018edcbea58d951910d8493c2d4c2e2"
     },
     {
       "id": "che-short-video-production",
@@ -956,9 +956,9 @@
         "grok-bot": "not_verified"
       },
       "display_name": "CHE_skill-optimizer",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Проверяет и улучшает Skills: условия вызова, методологию, совместимость, ресурсы и объём инструкций. Применяется при аудите отдельного навыка, оптимизации библиотеки, переносе между платформами и анализе использования по доступным журналам; не применяется к обычной маркетинговой задаче.",
-      "content_sha256": "b025570d3fca2bfba705eb3a54198945417287be158e2a1e4180ebfc4f496dee",
+      "content_sha256": "a5577962d6c2c16e75f1a6ba9db56cef1496c09d659e7f1947d0cda32126e7e4",
       "source_url": "https://github.com/LuCheremisina/marketing-skills/tree/main/skills/che-skill-optimizer",
       "checked_at": "2026-10-07",
       "source_status": "published-2.0.5",
@@ -972,7 +972,7 @@
       "id": "che-skill-regression-check",
       "path": "skills/che-skill-regression-check",
       "origin": "authored",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -1000,13 +1000,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_skill-regression-check",
-      "content_sha256": "43afb29d99af0c9d49f4a3cacf184b5eb731c3849402a1a2e3b2be4cc7a56d88"
+      "content_sha256": "707d3fa071d363ccac00ff6d14beb61c3c861f5c8e81f7df4bad5f0836c07b02"
     },
     {
       "id": "che-telegram-content-creator",
       "path": "skills/che-telegram-content-creator",
       "origin": "authored",
-      "version": "3.0.1",
+      "version": "3.0.2",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -1034,13 +1034,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_telegram-content-creator",
-      "content_sha256": "704333abd933df8f5516fab424a2317e8244778233eb5a2785f3b1193abe23a5"
+      "content_sha256": "e5d8f6e57db618cd93f7ad63967f9867d72057e09c35270811f4ecc298db087b"
     },
     {
       "id": "che-topic-planner",
       "path": "skills/che-topic-planner",
       "origin": "authored",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -1068,7 +1068,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_topic-planner",
-      "content_sha256": "a3fe1a6470df9c67137788a6e3a4ab77725006f5e02913b2321ac2838d793ea3"
+      "content_sha256": "43c123f4cc528d49cab6af2f1ed698dfa7e1058733c048556319111b730fa94d"
     },
     {
       "id": "che-unisender-email-pipeline",
@@ -1109,7 +1109,7 @@
       "id": "che-wordstat-keyword-research",
       "path": "skills/che-wordstat-keyword-research",
       "origin": "authored",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -1137,13 +1137,13 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_wordstat-keyword-research",
-      "content_sha256": "902f87d2cfef9671403b3d0aaac05206cc1dad200391b49ae44d5e80f6e8656f"
+      "content_sha256": "a03ca7a2200fde8d54c13456127c577b43789008cf21be67947d3b119b9db7b9"
     },
     {
       "id": "che-wordstat-trend-radar",
       "path": "skills/che-wordstat-trend-radar",
       "origin": "authored",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "license": "MIT",
       "author": "Любовь Черемисина",
       "methodologist": "Любовь Черемисина",
@@ -1171,7 +1171,7 @@
       "checked_at": "2026-10-07",
       "redistribution_allowed": true,
       "display_name": "CHE_wordstat-trend-radar",
-      "content_sha256": "f2016285d3e0a0ebc070575c2a612c8cc00bfcbe17a981dbb35a8b15cfc6baf6"
+      "content_sha256": "974e23405095bb70c72ed9d646a42469cf09a94e0278806441ef3d2e93cf7f9a"
     },
     {
       "id": "agents-sdk",

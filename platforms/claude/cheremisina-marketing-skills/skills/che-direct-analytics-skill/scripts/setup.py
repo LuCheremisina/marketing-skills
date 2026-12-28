@@ -124,6 +124,8 @@ def create_project(name: str | None = None) -> str:
             existing.get("UTM_CAMPAIGN_MAPPING", "campaign_id"),
         ),
         "ATTRIBUTION_MODE": "parallel",
+        "ATTRIBUTION_MODEL": existing.get("ATTRIBUTION_MODEL"),
+        "ATTRIBUTION_WINDOW": existing.get("ATTRIBUTION_WINDOW"),
         "ALLOW_LEGACY_CAMPAIGN_NAME_MATCH": existing.get("ALLOW_LEGACY_CAMPAIGN_NAME_MATCH", False),
         "GUARDRAILS": existing.get("GUARDRAILS", {}),
         "MONITOR_METRICS": existing.get(

@@ -281,8 +281,9 @@ def save_history(history: dict):
 
 def fetch_rss_entries() -> list:
     """Собрать записи из всех RSS-лент за последние 24 часа (fallback 36ч)."""
-    cutoff_24h = datetime.now(timezone.utc) - timedelta(hours=24)
-    cutoff_36h = datetime.now(timezone.utc) - timedelta(hours=36)
+    now = datetime.now(timezone.utc)
+    cutoff_24h = now - timedelta(hours=24)
+    cutoff_36h = now - timedelta(hours=36)
     entries_24h = []
     entries_36h = []
 
@@ -290,12 +291,16 @@ def fetch_rss_entries() -> list:
         try:
             feed = feedparser.parse(feed_info["url"])
             for entry in feed.entries[:15]:
-                pub_date = None
-                for date_field in ("published_parsed", "updated_parsed"):
-                    parsed = getattr(entry, date_field, None)
-                    if parsed:
-                        pub_date = datetime(*parsed[:6], tzinfo=timezone.utc)
-                        break
+                # An update timestamp does not establish when an article was published.
+                parsed = getattr(entry, "published_parsed", None)
+                if not parsed:
+                    continue
+                try:
+                    pub_date = datetime(*parsed[:6], tzinfo=timezone.utc)
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                if not cutoff_36h <= pub_date <= now:
+                    continue
 
                 title = getattr(entry, "title", "").strip()
                 link = getattr(entry, "link", "").strip()
@@ -326,18 +331,16 @@ def fetch_rss_entries() -> list:
                     "trend_signal": False,
                 }
 
-                if pub_date:
-                    if pub_date >= cutoff_24h:
-                        entries_24h.append(entry_data)
-                        entries_36h.append(entry_data)
-                    elif pub_date >= cutoff_36h:
-                        entries_36h.append(entry_data)
-                else:
+                if pub_date >= cutoff_24h:
                     entries_24h.append(entry_data)
-                    entries_36h.append(entry_data)
+                entries_36h.append(entry_data)
 
         except Exception as e:
             print(f"[WARN] Ошибка при парсинге {feed_info['name']}: {e}")
+
+    for item in entries_36h:
+        item["rss_window_hours"] = 24 if len(entries_24h) >= 15 else 36
+        item["older_than_day"] = item["pub_date_dt"] < cutoff_24h
 
     # Если за 24ч мало новостей, расширяем до 36ч
     if len(entries_24h) >= 15:
@@ -900,7 +903,7 @@ def process_with_llm(entries: list, history: dict, trends: list = None) -> str |
 
     prompt = f"""Ты — профессиональный редактор новостной сводки по искусственному интеллекту.
 
-ЗАДАЧА: Из списка новостей ниже отбери {count_instruction} самых обсуждаемых новостей из мира AI за последние 24 часа. {split_instruction}.
+ЗАДАЧА: Из списка новостей ниже отбери {count_instruction} самых обсуждаемых новостей из мира AI за последние {entries[0].get('rss_window_hours', 24)} ч. Сохрани исходные URL дословно. {split_instruction}.
 {prev_context}ПРАВИЛА ОТБОРА:
 1. ТЕМАТИКА: новости про искусственный интеллект — новые модели, исследования, продукты, обновления, применение AI в бизнесе/медицине/образовании, открытые модели, бенчмарки, прорывы.
 2. СТРОГО ИСКЛЮЧИТЬ (НЕЛЬЗЯ включать ни при каких условиях):
@@ -1104,9 +1107,13 @@ def safe_http_url(value: str) -> bool:
         return False
 
 
-def current_render_context() -> dict:
-    return {"date": datetime.now(SKILL_TZ).date().isoformat(),
-            "footer_url": DIGEST_FOOTER_URL, "footer_label": DIGEST_FOOTER_LABEL}
+def current_render_context(entries=None) -> dict:
+    context = {"date": datetime.now(SKILL_TZ).date().isoformat(),
+               "footer_url": DIGEST_FOOTER_URL, "footer_label": DIGEST_FOOTER_LABEL}
+    if entries and "rss_window_hours" in entries[0]:
+        context["rss_window_hours"] = entries[0]["rss_window_hours"]
+        context["older_links"] = sorted({e["link"] for e in entries if e.get("older_than_day")})
+    return context
 
 
 def validate_generated_digest(digest_text: str, html_content: str) -> list[str]:
@@ -1164,7 +1171,8 @@ def extract_used_entries(digest_text: str, entries: list) -> list:
 def generate_html_digest(digest_text: str, trends: list = None, *, render_context: dict = None) -> str:
     """Generate an HTML digest from text; all source fields are data."""
     context = current_render_context() if render_context is None else render_context
-    if not isinstance(context, dict) or set(context) != {"date", "footer_url", "footer_label"}:
+    legacy = {"date", "footer_url", "footer_label"}
+    if not isinstance(context, dict) or set(context) not in (legacy, legacy | {"rss_window_hours", "older_links"}):
         raise ValueError("Некорректный контекст выпуска; подготовьте дайджест заново")
     try:
         date_value = datetime.strptime(context["date"], "%Y-%m-%d")
@@ -1172,6 +1180,14 @@ def generate_html_digest(digest_text: str, trends: list = None, *, render_contex
             raise ValueError
     except (TypeError, ValueError):
         raise ValueError("Некорректная дата выпуска; подготовьте дайджест заново") from None
+    hours = context.get("rss_window_hours")
+    older = context.get("older_links", [])
+    window_label = ""
+    if "rss_window_hours" in context:
+        if (type(hours) is not int or hours not in (24, 36) or not isinstance(older, list)
+                or (hours == 24 and older) or not all(isinstance(url, str) for url in older)):
+            raise ValueError("Некорректное окно сбора RSS")
+        window_label = f"Сбор RSS за {hours} ч · "
     footer_url, footer_label = context["footer_url"], context["footer_label"]
     if not isinstance(footer_label, str) or not isinstance(footer_url, str) or (footer_url and not safe_http_url(footer_url)):
         raise ValueError("Некорректная ссылка или подпись в подвале")
@@ -1282,6 +1298,8 @@ def generate_html_digest(digest_text: str, trends: list = None, *, render_contex
         elif item["source_name"]:
             source_html = f'<span class="source-name">{escape(item["source_name"])}</span>'
 
+        if item["source_url"] in older:
+            source_html += ' <span class="badge">Старше 24 ч</span>'
         category_badge = ""
         if item["category"]:
             category_badge = f'<span class="badge" style="background:{cat_color}20;color:{cat_color};border:1px solid {cat_color}40">{escape(item["category"])}</span>'
@@ -1568,7 +1586,7 @@ def generate_html_digest(digest_text: str, trends: list = None, *, render_contex
             <span class="header-emoji">🤖</span>
             <h1>УТРЕННЯЯ СВОДКА — МИР ИИ</h1>
             <div class="header-date">{today_full}</div>
-            <div class="header-subtitle">{len(news_items)} ключевых новостей · Только проверенные факты</div>
+            <div class="header-subtitle">{window_label}{len(news_items)} ключевых новостей · Только проверенные факты</div>
         </header>
 
         <main>
@@ -1653,6 +1671,7 @@ def main():
     # 2. Сбор RSS
     print("[INFO] Сбор новостей из RSS-лент...")
     all_entries = fetch_rss_entries()
+    run_record["rss_collected"] = len(all_entries)
     print(f"[INFO] Собрано {len(all_entries)} записей из RSS")
 
     # 3. Многоуровневая дедупликация
@@ -1698,7 +1717,7 @@ def main():
 
     # 7. Генерация HTML-версии
     print("[INFO] Генерация HTML-дайджеста...")
-    render_context = current_render_context()
+    render_context = current_render_context(top_entries)
     try:
         html_content = generate_html_digest(digest, trends=trends, render_context=render_context)
     except ValueError as error:
@@ -1725,7 +1744,9 @@ def main():
     # Сохранить подготовленный выпуск; история доставки не меняется.
     output = Path(os.environ.get("DIGEST_DATA_DIR", str(RUN_HISTORY_FILE.parent)))
     output.mkdir(parents=True, exist_ok=True)
-    bundle = {"digest": digest, "html": html_content, "entries": extract_used_entries(digest, top_entries),
+    used_entries = [{key: value for key, value in entry.items() if key != "pub_date_dt"}
+                    for entry in extract_used_entries(digest, top_entries)]
+    bundle = {"digest": digest, "html": html_content, "entries": used_entries,
               "titles": digest_titles, "prepared_at": run_ts, "render_context": render_context}
     (output / "prepared-digest.json").write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
     (output / "prepared-digest.html").write_text(html_content, encoding="utf-8")

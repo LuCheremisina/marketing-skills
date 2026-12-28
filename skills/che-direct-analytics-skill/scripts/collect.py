@@ -260,6 +260,9 @@ def _contract(config: dict[str, Any]) -> dict[str, Any]:
     return {
         "timezone": config.get("REPORT_TIMEZONE", "Europe/Moscow"),
         "attribution_mode": config.get("ATTRIBUTION_MODE", "parallel"),
+        "goal_id": config.get("METRIKA_GOAL_IDS") or "ecommercePurchases",
+        "attribution_model": config.get("ATTRIBUTION_MODEL"),
+        "attribution_window": config.get("ATTRIBUTION_WINDOW"),
         "utm_source": config.get("UTM_SOURCE", "yandex"),
         "utm_medium": config.get("UTM_MEDIUM", "cpc"),
         "utm_campaign_mapping": config.get("UTM_CAMPAIGN_MAPPING", "campaign_id"),
@@ -455,6 +458,11 @@ def _reconcile_missing_days(db: CacheDB, date_from: date, date_to: date, config:
             direct = db.load_facts("direct", "campaign", stat_date, stat_date)
             ecom = db.load_facts("metrika", "ecommerce", stat_date, stat_date)
             records, summary = reconcile_campaign_day(direct, ecom, config)
+            # Definitions belong to the saved source day, not the current project settings.
+            source_contract = ecom_status.get("contract") or {}
+            for row in records:
+                for key in ("goal_id", "attribution_model", "attribution_window"):
+                    row[key] = source_contract.get(key)
             db.save_fact("reconciliation", "campaign", stat_date, records, _status("reconciliation", "campaign", contract, summary=summary, direct_rows=len(direct), ecom_rows=len(ecom)))
         except Exception as error:
             message = f"reconciliation:campaign:{stat_date}: {error}"

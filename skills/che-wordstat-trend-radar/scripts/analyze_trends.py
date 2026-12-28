@@ -203,7 +203,8 @@ def analyze(cluster, min_volume, run_at=None):
     direction = "неопределённо" if conf < 0.55 else "вверх" if slope >= 1 else "вниз" if slope <= -1 else "без выраженного изменения"
 
     return {
-        **base, "signal": signal, "current_3m_avg": round(cur, 2), "period_change_pct": None if period is None else round(period, 2),
+        **base, "signal": signal, "period_change_abs": round(cur - prev, 2),
+        "current_3m_avg": round(cur, 2), "period_change_pct": None if period is None else round(period, 2),
         "yoy_change_pct": None if yoy is None else round(yoy, 2), "deseasonalized_slope_pct_month": round(slope, 2),
         "slope_method": "theil_sen", "decomposition_method": decomposition, "persistence_up": up, "persistence_down": down,
         "new_demand": new_demand, "structural_decline": structural_decline, "confidence": round(conf, 2),
@@ -214,9 +215,11 @@ def analyze(cluster, min_volume, run_at=None):
 
 def markdown(project, results):
     labels = {"breakout": "Прорывной рост", "emerging": "Новый рост", "rapid_growth": "Быстрый рост", "growing": "Рост", "declining": "Падение", "structural_decline": "Структурное падение", "seasonal_rise": "Сезонный рост", "seasonal_fall": "Сезонное падение", "stable": "Стабильно", "watch": "Наблюдать", "insufficient_data": "Недостаточно данных"}
-    lines = [f"# Радар спроса: {project.get('name', 'Проект')}", "", "| Кластер | Сигнал | Спрос 3м | 3м/3м | Год к году | Наклон/мес | Уверенность | Балл |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = [f"# Радар спроса: {project.get('name', 'Проект')}", "", "| Кластер | Сигнал | Среднее за 3 мес. | Изменение, запросов/мес. | 3м/3м | Год к году | Наклон/мес | Уверенность | Балл |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for result in sorted(results, key=lambda item: item.get("opportunity_score", 0), reverse=True):
-        lines.append(f"| {result.get('label')} | {labels.get(result['signal'], result['signal'])} | {result.get('current_3m_avg', 'н/д')} | {fmt(result.get('period_change_pct'))} | {fmt(result.get('yoy_change_pct'))} | {fmt(result.get('deseasonalized_slope_pct_month'))} | {result.get('confidence', 0):.0%} | {result.get('opportunity_score', 0)} |")
+        change = result.get("period_change_abs")
+        absolute = f"{change:+.2f}" if change is not None else "н/д"
+        lines.append(f"| {result.get('label')} | {labels.get(result['signal'], result['signal'])} | {result.get('current_3m_avg', 'н/д')} | {absolute} | {fmt(result.get('period_change_pct'))} | {fmt(result.get('yoy_change_pct'))} | {fmt(result.get('deseasonalized_slope_pct_month'))} | {result.get('confidence', 0):.0%} | {result.get('opportunity_score', 0)} |")
     return "\n".join(lines + ["", "> Это сигналы поискового спроса, а не точный прогноз продаж."]) + "\n"
 
 

@@ -61,8 +61,21 @@ def pct_delta(current: float | None, previous: float | None) -> float | None:
     return round((current - previous) / abs(previous) * 100, 1)
 
 
+def business_comparable(current, previous):
+    basis = current.get("comparison_basis", [])
+    unknown = {"", "unknown", "none", "null", "n/a", "н/д", "неизвестно", "—", "-"}
+    return (
+        len(basis) == 1 and basis == previous.get("comparison_basis")
+        and all(isinstance(value, str) and value.strip().casefold() not in unknown
+                for value in basis[0])
+    )
+
+
 def compare_totals(current: dict[str, Any], previous: dict[str, Any]) -> dict[str, float | None]:
-    return {field: pct_delta(current.get(field), previous.get(field)) for field in (*BASE_FIELDS, *RATIO_FIELDS)}
+    comparable = business_comparable(current, previous)
+    direct = {"Impressions", "Clicks", "Cost", "CTR", "CPC"}
+    return {field: pct_delta(current.get(field), previous.get(field)) if comparable or field in direct else None
+            for field in (*BASE_FIELDS, *RATIO_FIELDS)}
 
 
 def format_value(value: Any, metric: str) -> str:
@@ -196,6 +209,10 @@ def build_dataset(engine, project, report_date, mode, focus, target_drr):
     current_7, previous_7 = periods["last_7d"]["totals"], periods["prev_7d"]["totals"]
     complete = not any(missing.values()) and report_date < date.today()
     warnings = []
+    comparable = (business_comparable(current_7, previous_7)
+                  and business_comparable(target, periods["previous_day"]["totals"]))
+    if not comparable:
+        warnings.append("Определения целей или атрибуции различаются либо неизвестны. Для таких пар периодов динамика бизнес-метрик скрыта.")
     if not complete: warnings.append("Incomplete fact coverage; missing data remain unknown, not zero.")
     if focus: warnings.append("Focus restricts rows; coverage describes the source series rather than this subset.")
     warnings.append("Revenue/transactions are Metrika facts; DRR/ROAS/CPA/CR are labelled Direct÷Метка ratios on reconciled cost only.")
@@ -222,7 +239,7 @@ def build_dataset(engine, project, report_date, mode, focus, target_drr):
         "source_status": source_status, "reconciliation": reconciliation, "anomalies": [], "actions": actions,
         "forecast": {"basis": "not_calculated: numeric forecast requires a separate dated series and backtest"},
         "checks": {"kpi_formulas": {"pass": True, "delegated": True},
-                   "period_comparability": {"pass": complete, "last_7d_days": 7, "prev_7d_days": 7},
+                   "period_comparability": {"pass": complete and comparable, "last_7d_days": 7, "prev_7d_days": 7},
                    "data_complete": {"pass": complete, "missing_dates": missing}, "reconciliation": reconciliation},
         "target_drr": target_drr,
         "metric_labels": {"revenue": "MetrikaRevenue", "transactions": "MetrikaTransactions",

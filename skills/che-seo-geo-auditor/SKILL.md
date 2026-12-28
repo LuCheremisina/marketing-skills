@@ -3,7 +3,7 @@ name: che-seo-geo-auditor
 license: MIT
 description: "Проводит полный SEO/GEO-аудит сайта: crawl, технические сигналы, контент, scoring и приоритеты. Применяется для аудита всего сайта; отдельную страницу, метатег или спорный пункт проверяет che-seo-geo-auditor-pro."
 metadata:
-  version: 4.0.1
+  version: "4.0.2"
   methodologist: Любовь Черемисина
   website_primary: https://cheremisina.ru
   website_secondary: https://cheremisina.online
@@ -86,6 +86,8 @@ python scripts/audit_website.py --url https://example.com --site_type corporate
 > весят больше, чем три средних на блоге. Обосновывай вычеты конкретными данными.
 
 ## Шаг 4 — Генерация отчёта
+
+Если одна причина подтверждена в общем шаблоне, создать одну задачу с числом затронутых URL, примерами разных типов страниц и контрольной выборкой для повторной проверки. Сохранить перечень URL.
 
 Использовать шаблон `templates/audit_report.md`. Заполнить все плейсхолдеры `{{...}}`.
 

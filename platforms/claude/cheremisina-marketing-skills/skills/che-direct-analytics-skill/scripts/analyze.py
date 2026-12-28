@@ -81,6 +81,7 @@ def aggregate(rows: list[dict[str, Any]], dimension: str, field: str | None = No
     """Aggregate only compatible source facts; business KPIs remain separately labelled."""
     field = field or DIMENSIONS[dimension][2]
     groups: dict[str, dict[str, Any]] = defaultdict(lambda: defaultdict(float))
+    definitions = defaultdict(set)
     for row in rows:
         key = str(row.get(field) or "—")
         group = groups[key]
@@ -88,6 +89,8 @@ def aggregate(rows: list[dict[str, Any]], dimension: str, field: str | None = No
         for metric in ("Impressions", "Clicks", "Cost"):
             group[metric] += number(row.get(metric))
         if row.get("MetrikaRevenue") is not None and row.get("attribution_level") in {"exact", "estimated"}:
+            definitions[key].add(tuple(str(row.get(k) or "").strip() for k in
+                                       ("goal_id", "attribution_model", "attribution_window")))
             group["business_rows"] += 1
             group["matched_cost"] += number(row.get("Cost"))
             group["matched_clicks"] += number(row.get("Clicks"))
@@ -99,6 +102,8 @@ def aggregate(rows: list[dict[str, Any]], dimension: str, field: str | None = No
     result = []
     for key, group in groups.items():
         item = {dimension: key, **_derived(group)}
+        if definitions[key]:
+            item["comparison_basis"] = [list(d) for d in sorted(definitions[key])]
         result.append(item)
     return sorted(result, key=lambda item: item["Cost"], reverse=True)
 
@@ -121,9 +126,17 @@ def add_period_delta(current: list[dict[str, Any]], previous: list[dict[str, Any
     previous_index = {str(item[dimension]): item for item in previous}
     for item in current:
         prior = previous_index.get(str(item[dimension]), {})
+        basis = item.get("comparison_basis", [])
+        unknown = {"", "unknown", "none", "null", "n/a", "н/д", "неизвестно", "—", "-"}
+        item["business_comparable"] = (
+            len(basis) == 1 and basis == prior.get("comparison_basis")
+            and all(value.casefold() not in unknown for value in basis[0])
+        )
         for metric in (*DIRECT_METRICS, *BUSINESS_METRICS):
             value, prior_value = item.get(metric), prior.get(metric)
-            if value is not None and prior_value not in (None, 0):
+            if metric in BUSINESS_METRICS and not item["business_comparable"]:
+                item[f"{metric}_delta_pct"] = None
+            elif value is not None and prior_value not in (None, 0):
                 item[f"{metric}_delta_pct"] = round((value - prior_value) / abs(prior_value) * 100, 2)
             else:
                 item[f"{metric}_delta_pct"] = None

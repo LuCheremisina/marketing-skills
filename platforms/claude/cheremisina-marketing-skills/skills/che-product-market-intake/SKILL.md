@@ -3,7 +3,7 @@ name: che-product-market-intake
 license: MIT
 description: "Структурирует вводные о бизнесе в Business Map, Product Map, Market Context, гипотезы сегментов, пробелы и Research Brief. Применяется перед исследованием клиента/ниши; не заменяет финальную сегментацию, GTM или позиционирование."
 metadata:
-  version: 4.0.0
+  version: "4.0.1"
   methodologist: Любовь Черемисина
   website_primary: https://cheremisina.ru
   website_secondary: https://cheremisina.online
@@ -41,6 +41,8 @@ GTM-стратегию, персоны или финальное позицио�
 Library, отдельно от пакета skill.
 
 ## Правило доказательности
+
+У каждой спорной цены указать тариф, сегмент, рынок и срок действия, если они известны. Цены для разных сегментов не усреднять и не считать противоречием без сверки условий.
 
 Каждое утверждение помечать по происхождению:
 
